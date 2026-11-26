@@ -1,7 +1,7 @@
 import { GoogleGenAI } from "@google/genai";
 
 const apiKey = process.env.GEMINI_API_KEY;
-const model = "gemini-2.5-flash";
+const model = "gemini-3.8-flash";
 
 function getClient() {
   if (!apiKey) throw new Error("GEMINI_API_KEY is not set");
