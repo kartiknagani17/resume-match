@@ -84,7 +84,7 @@ export default function AnalyzePage() {
       const fd = new FormData();
       fd.set("resume", file);
       fd.set("jobDescription", jobDescription.trim());
-      const res  = await fetch("/api/analyze", { method: "POST", body: fd });
+      const res  = await fetch(`${process.env.NEXT_PUBLIC_BASE_PATH}/api/analyze`, { method: "POST", body: fd });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Analysis failed");
       setResult(data);
@@ -99,7 +99,7 @@ export default function AnalyzePage() {
     if (!result) return;
     setExporting(true);
     try {
-      const res = await fetch("/api/export-report", {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_BASE_PATH}/api/export-report`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(result),

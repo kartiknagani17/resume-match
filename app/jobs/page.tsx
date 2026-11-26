@@ -74,7 +74,7 @@ export default function JobsPage() {
     try {
       const fd = new FormData();
       fd.set("resume", file);
-      const res  = await fetch("/api/jobs", { method: "POST", body: fd });
+      const res  = await fetch(`${process.env.NEXT_PUBLIC_BASE_PATH}/api/jobs`, { method: "POST", body: fd });
       const json = await res.json();
       if (!res.ok) throw new Error(json.error || "Job search failed");
       setData(json);

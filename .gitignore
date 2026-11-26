@@ -36,3 +36,4 @@ storage/exports/*
 # ide
 .idea
 .vscode
+.vercel
